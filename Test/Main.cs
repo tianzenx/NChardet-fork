@@ -17,7 +17,10 @@ namespace Test
 		public static bool found = false;
 		public static void Main(string[] args)
 		{
-            string[] files = System.IO.Directory.GetFiles(@"D:\Documents and Settings\桌面\新建文件夹");
+            System.Text.Encoding.RegisterProvider (System.Text.CodePagesEncodingProvider.Instance);
+            
+            //string[] files = System.IO.Directory.GetFiles(@"D:\Documents and Settings\桌面\新建文件夹");
+            string[] files = System.IO.Directory.GetFiles(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"TestFiles"));
             foreach (string filename in files)
             {
                 System.Text.Encoding encoding = GetEncodingOfFile(filename);
